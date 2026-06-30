@@ -1,0 +1,22 @@
+# Operating systems
+.DS_Store
+Thumbs.db
+
+# Editors
+.idea/
+.vscode/
+*.swp
+*~
+
+# Local configuration and secrets
+.env
+.env.*
+!.env.example
+*.local
+
+# Temporary and generated files
+tmp/
+temp/
+*.log
+*.bak
+coverage/
