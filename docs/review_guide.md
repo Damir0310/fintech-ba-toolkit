@@ -8,8 +8,9 @@ Start with:
 
 1. [README](../README.md) for the project purpose and structure.
 2. [Project overview](project_overview.md) for the toolkit logic.
-3. [Subscription service case](../cases/subscription_service_case.md) for an end-to-end product example.
-4. [Artifact map](artifact_map.md) to see how the documents fit together.
+3. [Business rules](../business-rules/) for the core product decisions.
+4. [Subscription service case](../cases/subscription_service_case.md) for an end-to-end product example.
+5. [Artifact map](artifact_map.md) to see how the documents fit together.
 
 ## Which Files Show Requirements Skills?
 
@@ -20,6 +21,16 @@ Start with:
 - [Glossary template](../requirements/glossary_template.md)
 
 These files show how business goals, scope, assumptions, rules, functional behavior, quality attributes, and terminology can be documented in a structured way.
+
+## Which Files Show Business Rules Thinking?
+
+- [Business rules overview](../business-rules/README.md)
+- [Payment business rules](../business-rules/payment_business_rules.md)
+- [Subscription business rules](../business-rules/subscription_business_rules.md)
+- [Refund business rules](../business-rules/refund_business_rules.md)
+- [Admin access rules](../business-rules/admin_access_rules.md)
+
+These files show how stable product decisions can be documented separately from UI behavior, API details, and implementation tasks. They cover activation, duplicate webhooks, failed payments, refunds, grace periods, cancellation, admin permissions, and auditability.
 
 ## Which Files Show User Stories and Acceptance Criteria?
 
@@ -43,8 +54,11 @@ These files cover endpoint examples, request and response structures, status map
 ## Which Files Show Fintech Process Logic?
 
 - [Payment flow](../process-flows/payment_flow.md)
+- [Payment business rules](../business-rules/payment_business_rules.md)
 - [Subscription lifecycle](../process-flows/subscription_lifecycle.md)
+- [Subscription business rules](../business-rules/subscription_business_rules.md)
 - [Refund flow](../process-flows/refund_flow.md)
+- [Refund business rules](../business-rules/refund_business_rules.md)
 - [Failed payment flow](../process-flows/failed_payment_flow.md)
 - [Payment system checklist](../checklists/payment_system_checklist.md)
 

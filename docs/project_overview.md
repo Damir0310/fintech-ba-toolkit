@@ -13,6 +13,7 @@ Fintech and subscription products often fail in the details: unclear payment sta
 - User registration and trial activation
 - Subscription start, renewal, cancellation, expiration, and reactivation
 - Payment authorization, confirmation, failure, retry, and refund flows
+- Business rules for activation, duplicate events, refund handling, grace periods, and admin permissions
 - Webhook handling, idempotency, status mapping, and reconciliation
 - Admin visibility into users, payments, subscriptions, and support cases
 - Product analytics for revenue, churn, conversion, retention, failed payments, and refunds
@@ -21,6 +22,7 @@ Fintech and subscription products often fail in the details: unclear payment sta
 
 - Business Requirements Document and Functional Requirements Document templates
 - Non-functional requirements, glossary, and stakeholder discovery questions
+- Business rules for payments, subscriptions, refunds, and admin access
 - User stories, acceptance criteria, and edge-case examples
 - Process flows for payments, subscriptions, refunds, and failed payments
 - API and webhook documentation examples
@@ -36,16 +38,18 @@ A typical path is:
 
 1. Start with stakeholder questions to clarify business rules.
 2. Capture goals and scope in the BRD.
-3. Specify behavior in the FRD and user stories.
-4. Model payment or subscription logic in process flows.
-5. Define API, webhook, and error-handling requirements.
-6. Connect behavior to metrics, dashboards, and SQL validation.
-7. Prioritize the backlog and prepare a release plan.
+3. Define product decisions in [business rules](../business-rules/).
+4. Specify behavior in the FRD and user stories.
+5. Model payment or subscription logic in process flows.
+6. Define API, webhook, and error-handling requirements.
+7. Connect behavior to metrics, dashboards, and SQL validation.
+8. Prioritize the backlog and prepare a release plan.
 
 ## Skills Demonstrated
 
 - Structuring product requirements into clear, reviewable artifacts
 - Translating business rules into acceptance criteria and edge cases
+- Separating stable business decisions from screen-level or implementation details
 - Describing payment, subscription, refund, and retry logic
 - Thinking through API integrations, webhook reliability, and operational controls
 - Connecting product behavior to metrics, dashboards, and analytical queries
@@ -57,6 +61,7 @@ The toolkit treats documentation as a connected system:
 
 - Business goals explain why a feature matters.
 - Product requirements define what users and internal teams need.
+- Business rules define the decisions that must stay consistent across screens, APIs, webhooks, jobs, and reports.
 - Functional requirements describe how the product should behave.
 - API and process documentation clarify how systems exchange data and handle state changes.
 - Analytics requirements show how success, failure, and product health will be measured.
