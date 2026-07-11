@@ -11,6 +11,7 @@ Fintech and subscription products often fail in the details: unclear payment sta
 ## Product Problems Covered
 
 - User registration and trial activation
+- Open questions for unclear product, business, analytics, and technical decisions
 - Subscription start, renewal, cancellation, expiration, and reactivation
 - Payment authorization, confirmation, failure, retry, and refund flows
 - Business rules for activation, duplicate events, refund handling, grace periods, and admin permissions
@@ -23,6 +24,7 @@ Fintech and subscription products often fail in the details: unclear payment sta
 
 - Business Requirements Document and Functional Requirements Document templates
 - Non-functional requirements, glossary, and stakeholder discovery questions
+- Open questions for payment integration, subscription logic, admin dashboards, and analytics
 - Business rules for payments, subscriptions, refunds, and admin access
 - User stories, acceptance criteria, and edge-case examples
 - Dedicated Given / When / Then acceptance criteria examples
@@ -39,18 +41,20 @@ Use it as a reference when defining a new feature, reviewing an integration, pre
 A typical path is:
 
 1. Start with stakeholder questions to clarify business rules.
-2. Capture goals and scope in the BRD.
-3. Define product decisions in [business rules](../business-rules/).
-4. Specify behavior in the FRD and user stories.
-5. Convert behavior into [acceptance criteria](../acceptance-criteria/) for development and QA.
-6. Model payment or subscription logic in process flows.
-7. Define API, webhook, and error-handling requirements.
-8. Connect behavior to metrics, dashboards, and SQL validation.
-9. Prioritize the backlog and prepare a release plan.
+2. Use [open questions](../open-questions/) to resolve unclear product, business, analytics, and technical decisions.
+3. Capture goals and scope in the BRD.
+4. Define product decisions in [business rules](../business-rules/).
+5. Specify behavior in the FRD and user stories.
+6. Convert behavior into [acceptance criteria](../acceptance-criteria/) for development and QA.
+7. Model payment or subscription logic in process flows.
+8. Define API, webhook, and error-handling requirements.
+9. Connect behavior to metrics, dashboards, and SQL validation.
+10. Prioritize the backlog and prepare a release plan.
 
 ## Skills Demonstrated
 
 - Structuring product requirements into clear, reviewable artifacts
+- Identifying open decisions before implementation
 - Translating business rules into acceptance criteria and edge cases
 - Writing Given / When / Then scenarios for QA-ready validation
 - Separating stable business decisions from screen-level or implementation details
@@ -64,6 +68,7 @@ A typical path is:
 The toolkit treats documentation as a connected system:
 
 - Business goals explain why a feature matters.
+- Open questions expose unclear decisions before they create delivery or reporting gaps.
 - Product requirements define what users and internal teams need.
 - Business rules define the decisions that must stay consistent across screens, APIs, webhooks, jobs, and reports.
 - Functional requirements describe how the product should behave.

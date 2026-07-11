@@ -8,10 +8,11 @@ Start with:
 
 1. [README](../README.md) for the project purpose and structure.
 2. [Project overview](project_overview.md) for the toolkit logic.
-3. [Business rules](../business-rules/) for the core product decisions.
-4. [Acceptance criteria](../acceptance-criteria/) for QA-ready validation examples.
-5. [Subscription service case](../cases/subscription_service_case.md) for an end-to-end product example.
-6. [Artifact map](artifact_map.md) to see how the documents fit together.
+3. [Open questions](../open-questions/) for unresolved decisions to clarify before implementation.
+4. [Business rules](../business-rules/) for the core product decisions.
+5. [Acceptance criteria](../acceptance-criteria/) for QA-ready validation examples.
+6. [Subscription service case](../cases/subscription_service_case.md) for an end-to-end product example.
+7. [Artifact map](artifact_map.md) to see how the documents fit together.
 
 ## Which Files Show Requirements Skills?
 
@@ -22,6 +23,17 @@ Start with:
 - [Glossary template](../requirements/glossary_template.md)
 
 These files show how business goals, scope, assumptions, rules, functional behavior, quality attributes, and terminology can be documented in a structured way.
+
+## Which Files Show Discovery and Open Questions?
+
+- [Open questions overview](../open-questions/README.md)
+- [Payment integration questions](../open-questions/payment_integration_questions.md)
+- [Subscription logic questions](../open-questions/subscription_logic_questions.md)
+- [Admin dashboard questions](../open-questions/admin_dashboard_questions.md)
+- [Analytics questions](../open-questions/analytics_questions.md)
+- [Stakeholder questions](../requirements/stakeholder_questions.md)
+
+These files show how unclear product, business, analytics, and technical decisions can be surfaced before requirements become implementation work.
 
 ## Which Files Show Business Rules Thinking?
 
@@ -56,6 +68,7 @@ These files show how requirements become clear validation conditions for develop
 ## Which Files Show API and Integration Thinking?
 
 - [Payment provider integration](../api-docs/payment_provider_integration.md)
+- [Payment integration questions](../open-questions/payment_integration_questions.md)
 - [Webhook requirements](../api-docs/webhook_requirements.md)
 - [API error handling](../api-docs/api_error_handling.md)
 - [Sample API contract](../api-docs/sample_api_contract.md)
@@ -82,6 +95,7 @@ These files show how money movement, subscription state, retries, refunds, notif
 ## Which Files Show Analytics and Dashboard Thinking?
 
 - [Product metrics](../analytics/product_metrics.md)
+- [Analytics questions](../open-questions/analytics_questions.md)
 - [Dashboard requirements](../analytics/dashboard_requirements.md)
 - [SQL queries](../analytics/sql_queries/)
 - [Admin dashboard case](../cases/admin_dashboard_case.md)

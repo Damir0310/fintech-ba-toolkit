@@ -8,6 +8,7 @@ This repository is an independent open knowledge project for documenting and ana
 
 - Business requirements documentation
 - Functional requirements
+- Open questions for clarifying product, business, and technical decisions
 - User stories and acceptance criteria
 - Given / When / Then validation conditions for development and QA
 - Fintech, payment, subscription, refund, and admin business rules
@@ -27,6 +28,7 @@ This repository is an independent open knowledge project for documenting and ana
 ## Key Features
 
 - Practical BRD and FRD templates with fintech and subscription examples
+- Open question sets for payment integrations, subscription logic, admin dashboards, and analytics
 - User stories with business value, acceptance criteria, edge cases, and QA notes
 - Dedicated acceptance criteria examples for payment, subscription, refund, and admin dashboard scenarios
 - Business rules for payment activation, subscription state, refunds, admin access, and auditability
@@ -43,6 +45,7 @@ This repository is an independent open knowledge project for documenting and ana
 |---|---|
 | [docs](docs/) | Project overview, review guide, and artifact map |
 | [requirements](requirements/) | BRD, FRD, non-functional requirements, glossary, and stakeholder questions |
+| [open-questions](open-questions/) | Practical clarification questions for payment, subscription, admin dashboard, and analytics decisions |
 | [business-rules](business-rules/) | Payment, subscription, refund, and admin access business rules |
 | [acceptance-criteria](acceptance-criteria/) | Given / When / Then validation examples for payment, subscription, refund, and admin dashboard behavior |
 | [user-stories](user-stories/) | Story template and worked payment/subscription examples |
@@ -57,6 +60,8 @@ This repository is an independent open knowledge project for documenting and ana
 
 - [BRD template](requirements/brd_template.md)
 - [FRD template](requirements/frd_template.md)
+- [Payment integration questions](open-questions/payment_integration_questions.md)
+- [Analytics questions](open-questions/analytics_questions.md)
 - [Payment business rules](business-rules/payment_business_rules.md)
 - [Subscription business rules](business-rules/subscription_business_rules.md)
 - [Payment acceptance criteria](acceptance-criteria/payment_acceptance_criteria.md)
@@ -74,6 +79,7 @@ This repository is an independent open knowledge project for documenting and ana
 
 Use this toolkit when you need to:
 
+- Clarify unresolved payment, subscription, dashboard, or analytics decisions before implementation
 - Define requirements for a subscription product with trials, renewals, cancellations, and expiration rules
 - Document business rules for payment activation, duplicate webhooks, refunds, grace periods, and admin permissions
 - Convert requirements into Given / When / Then acceptance criteria for development and QA
