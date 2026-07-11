@@ -9,6 +9,7 @@ This repository is an independent open knowledge project for documenting and ana
 - Business requirements documentation
 - Functional requirements
 - User stories and acceptance criteria
+- Given / When / Then validation conditions for development and QA
 - Fintech, payment, subscription, refund, and admin business rules
 - API and webhook documentation
 - Product analytics requirements
@@ -27,6 +28,7 @@ This repository is an independent open knowledge project for documenting and ana
 
 - Practical BRD and FRD templates with fintech and subscription examples
 - User stories with business value, acceptance criteria, edge cases, and QA notes
+- Dedicated acceptance criteria examples for payment, subscription, refund, and admin dashboard scenarios
 - Business rules for payment activation, subscription state, refunds, admin access, and auditability
 - Text-based process flows with Mermaid diagrams for key payment scenarios
 - API documentation examples for provider integrations, webhooks, errors, and contracts
@@ -42,6 +44,7 @@ This repository is an independent open knowledge project for documenting and ana
 | [docs](docs/) | Project overview, review guide, and artifact map |
 | [requirements](requirements/) | BRD, FRD, non-functional requirements, glossary, and stakeholder questions |
 | [business-rules](business-rules/) | Payment, subscription, refund, and admin access business rules |
+| [acceptance-criteria](acceptance-criteria/) | Given / When / Then validation examples for payment, subscription, refund, and admin dashboard behavior |
 | [user-stories](user-stories/) | Story template and worked payment/subscription examples |
 | [process-flows](process-flows/) | Payment, subscription lifecycle, refund, and failed payment flows |
 | [api-docs](api-docs/) | Payment provider integration, webhooks, API errors, and sample contract |
@@ -56,6 +59,8 @@ This repository is an independent open knowledge project for documenting and ana
 - [FRD template](requirements/frd_template.md)
 - [Payment business rules](business-rules/payment_business_rules.md)
 - [Subscription business rules](business-rules/subscription_business_rules.md)
+- [Payment acceptance criteria](acceptance-criteria/payment_acceptance_criteria.md)
+- [Subscription acceptance criteria](acceptance-criteria/subscription_acceptance_criteria.md)
 - [Payment user stories](user-stories/payment_user_stories.md)
 - [Subscription lifecycle](process-flows/subscription_lifecycle.md)
 - [Webhook requirements](api-docs/webhook_requirements.md)
@@ -71,6 +76,7 @@ Use this toolkit when you need to:
 
 - Define requirements for a subscription product with trials, renewals, cancellations, and expiration rules
 - Document business rules for payment activation, duplicate webhooks, refunds, grace periods, and admin permissions
+- Convert requirements into Given / When / Then acceptance criteria for development and QA
 - Document a payment provider integration with statuses, webhooks, idempotency, retries, and reconciliation
 - Prepare user stories and acceptance criteria for payment, refund, and subscription management features
 - Specify an admin dashboard for monitoring users, payments, subscriptions, churn, failed payments, and support activity

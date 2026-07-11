@@ -15,6 +15,7 @@ Fintech and subscription products often fail in the details: unclear payment sta
 - Payment authorization, confirmation, failure, retry, and refund flows
 - Business rules for activation, duplicate events, refund handling, grace periods, and admin permissions
 - Webhook handling, idempotency, status mapping, and reconciliation
+- Acceptance criteria for payment, subscription, refund, and admin dashboard validation
 - Admin visibility into users, payments, subscriptions, and support cases
 - Product analytics for revenue, churn, conversion, retention, failed payments, and refunds
 
@@ -24,6 +25,7 @@ Fintech and subscription products often fail in the details: unclear payment sta
 - Non-functional requirements, glossary, and stakeholder discovery questions
 - Business rules for payments, subscriptions, refunds, and admin access
 - User stories, acceptance criteria, and edge-case examples
+- Dedicated Given / When / Then acceptance criteria examples
 - Process flows for payments, subscriptions, refunds, and failed payments
 - API and webhook documentation examples
 - Product metrics, dashboard requirements, and SQL examples
@@ -40,15 +42,17 @@ A typical path is:
 2. Capture goals and scope in the BRD.
 3. Define product decisions in [business rules](../business-rules/).
 4. Specify behavior in the FRD and user stories.
-5. Model payment or subscription logic in process flows.
-6. Define API, webhook, and error-handling requirements.
-7. Connect behavior to metrics, dashboards, and SQL validation.
-8. Prioritize the backlog and prepare a release plan.
+5. Convert behavior into [acceptance criteria](../acceptance-criteria/) for development and QA.
+6. Model payment or subscription logic in process flows.
+7. Define API, webhook, and error-handling requirements.
+8. Connect behavior to metrics, dashboards, and SQL validation.
+9. Prioritize the backlog and prepare a release plan.
 
 ## Skills Demonstrated
 
 - Structuring product requirements into clear, reviewable artifacts
 - Translating business rules into acceptance criteria and edge cases
+- Writing Given / When / Then scenarios for QA-ready validation
 - Separating stable business decisions from screen-level or implementation details
 - Describing payment, subscription, refund, and retry logic
 - Thinking through API integrations, webhook reliability, and operational controls
@@ -63,6 +67,7 @@ The toolkit treats documentation as a connected system:
 - Product requirements define what users and internal teams need.
 - Business rules define the decisions that must stay consistent across screens, APIs, webhooks, jobs, and reports.
 - Functional requirements describe how the product should behave.
+- Acceptance criteria define how the team validates that behavior.
 - API and process documentation clarify how systems exchange data and handle state changes.
 - Analytics requirements show how success, failure, and product health will be measured.
 - Backlog and release artifacts turn the analysis into delivery decisions.

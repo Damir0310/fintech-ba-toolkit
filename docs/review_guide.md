@@ -9,8 +9,9 @@ Start with:
 1. [README](../README.md) for the project purpose and structure.
 2. [Project overview](project_overview.md) for the toolkit logic.
 3. [Business rules](../business-rules/) for the core product decisions.
-4. [Subscription service case](../cases/subscription_service_case.md) for an end-to-end product example.
-5. [Artifact map](artifact_map.md) to see how the documents fit together.
+4. [Acceptance criteria](../acceptance-criteria/) for QA-ready validation examples.
+5. [Subscription service case](../cases/subscription_service_case.md) for an end-to-end product example.
+6. [Artifact map](artifact_map.md) to see how the documents fit together.
 
 ## Which Files Show Requirements Skills?
 
@@ -38,8 +39,19 @@ These files show how stable product decisions can be documented separately from 
 - [Payment user stories](../user-stories/payment_user_stories.md)
 - [Subscription user stories](../user-stories/subscription_user_stories.md)
 - [Acceptance criteria examples](../user-stories/acceptance_criteria_examples.md)
+- [Acceptance criteria section](../acceptance-criteria/)
 
 These files show user-centered behavior, business value, Given/When/Then criteria, edge cases, and notes for developers and QA.
+
+## Which Files Show Detailed Acceptance Criteria?
+
+- [Acceptance criteria overview](../acceptance-criteria/README.md)
+- [Payment acceptance criteria](../acceptance-criteria/payment_acceptance_criteria.md)
+- [Subscription acceptance criteria](../acceptance-criteria/subscription_acceptance_criteria.md)
+- [Refund acceptance criteria](../acceptance-criteria/refund_acceptance_criteria.md)
+- [Admin dashboard acceptance criteria](../acceptance-criteria/admin_dashboard_acceptance_criteria.md)
+
+These files show how requirements become clear validation conditions for development and QA across payment, subscription, refund, and admin dashboard scenarios.
 
 ## Which Files Show API and Integration Thinking?
 
@@ -55,10 +67,13 @@ These files cover endpoint examples, request and response structures, status map
 
 - [Payment flow](../process-flows/payment_flow.md)
 - [Payment business rules](../business-rules/payment_business_rules.md)
+- [Payment acceptance criteria](../acceptance-criteria/payment_acceptance_criteria.md)
 - [Subscription lifecycle](../process-flows/subscription_lifecycle.md)
 - [Subscription business rules](../business-rules/subscription_business_rules.md)
+- [Subscription acceptance criteria](../acceptance-criteria/subscription_acceptance_criteria.md)
 - [Refund flow](../process-flows/refund_flow.md)
 - [Refund business rules](../business-rules/refund_business_rules.md)
+- [Refund acceptance criteria](../acceptance-criteria/refund_acceptance_criteria.md)
 - [Failed payment flow](../process-flows/failed_payment_flow.md)
 - [Payment system checklist](../checklists/payment_system_checklist.md)
 
