@@ -1,10 +1,10 @@
 # Fintech BA Toolkit
 
-Practical Business Analyst toolkit for a fictional fintech-style SaaS product called **PayFlow Subscription App**.
+Practical Business Analyst toolkit built around **PayFlow Subscription App**, a fictional fintech-style SaaS product.
 
-PayFlow is used as a consistent product context across the repository: a subscription app with free trials, monthly paid plans, payment provider integration, webhooks, refunds, admin operations, and basic product analytics.
+PayFlow gives the repository one working context: free trials, monthly paid plans, payment provider integration, webhooks, refunds, admin operations, and basic product analytics.
 
-The repository is not a polished product specification for a real company. It is an open knowledge project showing how BA artifacts can connect product logic, payment behavior, API documentation, analytics, and delivery decisions.
+This is not a polished specification for a real company. It is an open knowledge project showing how BA artifacts can connect product logic, payment behavior, API documentation, analytics, and delivery decisions.
 
 ## What This Project Demonstrates
 

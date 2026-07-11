@@ -9,7 +9,7 @@ These examples define validation conditions for PayFlow payment behavior.
 ```gherkin
 Given a user has selected a paid subscription plan
 And the payment attempt is in "pending" status
-When the system receives a trusted "payment.succeeded" event from the provider
+When PayFlow receives a verified DemoPay "payment.succeeded" event
 Then the payment status is updated to "succeeded"
 And paid access is activated for the correct product and billing period
 And the user can see payment confirmation
@@ -30,7 +30,7 @@ And the payment is included in gross revenue reporting
 ```gherkin
 Given a user has submitted a payment for a paid subscription
 And the payment attempt is in "pending" status
-When the system receives a trusted "payment.failed" event from the provider
+When PayFlow receives a verified DemoPay "payment.failed" event
 Then the payment status is updated to "failed"
 And paid access is not activated
 And the user is shown a clear payment failure message
@@ -110,7 +110,7 @@ And the user can start a new payment attempt if allowed
 ```gherkin
 Given a payment has status "succeeded"
 And the payment is linked to a subscription
-When the system receives a trusted "refund.succeeded" event for the full payment amount
+When PayFlow receives a verified DemoPay "refund.succeeded" event for the full payment amount
 Then the refund status is updated to "succeeded"
 And the payment net revenue amount becomes zero
 And the refunded payment is excluded from net revenue metrics

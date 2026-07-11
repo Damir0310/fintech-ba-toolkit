@@ -1,6 +1,6 @@
 # Admin Dashboard Acceptance Criteria
 
-These examples define validation conditions for admin dashboard behavior in a fintech-style product with users, payments, subscriptions, refunds, and role-based access control.
+These examples define validation conditions for the PayFlow admin dashboard.
 
 ## View Users
 

@@ -1,6 +1,6 @@
 # Subscription Acceptance Criteria
 
-These examples define validation conditions for trials, paid subscription activation, renewal, cancellation, grace periods, and expired access.
+These examples define validation conditions for PayFlow trials, paid subscription activation, renewal, cancellation, grace periods, and expired access.
 
 ## Trial Activation
 
@@ -69,7 +69,7 @@ And the active subscription is visible in the admin dashboard
 ```gherkin
 Given a user has an active paid subscription
 And the subscription is due for renewal
-When the provider confirms a successful renewal payment
+When DemoPay confirms a successful renewal payment
 Then the subscription remains "active"
 And the paid access end date is extended by the correct billing period
 And the renewal payment is linked to the subscription

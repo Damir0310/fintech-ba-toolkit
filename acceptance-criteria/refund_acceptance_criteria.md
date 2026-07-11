@@ -9,7 +9,7 @@ These examples define validation conditions for PayFlow refund handling.
 ```gherkin
 Given a payment has status "succeeded"
 And the payment has not already been fully refunded
-When a full refund is confirmed by the provider
+When a full refund is confirmed by DemoPay
 Then the refund status is updated to "succeeded"
 And the refunded amount equals the original captured amount
 And the payment net revenue amount becomes zero
@@ -29,7 +29,7 @@ And the refund is visible in payment history and admin views
 ```gherkin
 Given a payment has status "succeeded"
 And the payment has remaining refundable amount
-When a partial refund is confirmed by the provider
+When a partial refund is confirmed by DemoPay
 Then the refund status is updated to "succeeded"
 And the refunded amount is added to total refunded amount
 And the payment net revenue amount is reduced by the refund amount
@@ -49,7 +49,7 @@ And the payment remains visible as partially refunded
 ```gherkin
 Given a user has two successful payments for the same product and billing period
 And one payment is identified as duplicate
-When the duplicate payment refund is confirmed by the provider
+When the duplicate payment refund is confirmed by DemoPay
 Then the duplicate payment is marked as refunded
 And one valid payment remains linked to the subscription period
 And the subscription access period is not duplicated
@@ -64,11 +64,11 @@ And net revenue includes only the valid payment
 
 ## Rejected Refund
 
-**Scenario:** Provider rejects refund request.
+**Scenario:** DemoPay rejects refund request.
 
 ```gherkin
 Given a refund request has been submitted for a succeeded payment
-When the provider rejects the refund request
+When DemoPay rejects the refund request
 Then the refund status is updated to "rejected"
 And the original payment status remains unchanged
 And the payment net revenue amount remains unchanged

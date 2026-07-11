@@ -6,12 +6,12 @@ PayFlow is a fintech-style SaaS product with a free trial, monthly paid subscrip
 
 ## MVP Scope
 
-The MVP focuses on one simple subscription journey:
+The MVP focuses on one subscription journey:
 
 - User registration and account verification.
 - One free trial per user and product.
 - Monthly paid subscription after successful payment.
-- Hosted payment provider checkout.
+- Hosted DemoPay checkout.
 - Verified webhook handling for payment and refund events.
 - Subscription states: `trialing`, `active`, `past_due`, `canceled`, and `expired`.
 - Grace period after failed renewal.
@@ -50,7 +50,7 @@ Possible later improvements:
 
 ## Assumptions
 
-- Payment method details are handled by the payment provider, not stored directly by PayFlow.
+- Payment method details are handled by DemoPay, not stored directly by PayFlow.
 - Paid access starts only after a verified successful payment event.
 - Duplicate provider events are expected and must be handled idempotently.
 - Product analytics is based on internal payment, subscription, refund, and event tables.

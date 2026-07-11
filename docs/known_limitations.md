@@ -4,7 +4,7 @@ This repository uses **PayFlow Subscription App** as a fictional product context
 
 ## What Is Simplified
 
-- Payment provider examples use fictional provider behavior and simplified status models.
+- DemoPay is fictional, and its provider behavior is simplified.
 - Compliance, accounting, tax, settlement, and ledger logic are simplified.
 - Security guidance is intentionally high level and does not replace a formal security review.
 - Refund, revenue, and churn logic is presented for product analysis, not financial reporting.
@@ -23,6 +23,6 @@ Real fintech or subscription projects should include review from:
 
 ## Why These Limits Are Explicit
 
-The toolkit is meant to show structured BA thinking: clarifying decisions, documenting rules, defining validation criteria, and connecting product behavior to analytics. It avoids pretending that a generic example can cover every provider, market, regulation, accounting policy, or risk model.
+The toolkit is meant to show structured BA thinking: clarifying decisions, documenting rules, defining validation criteria, and connecting product behavior to analytics. It does not try to cover every provider, market, regulation, accounting policy, or risk model.
 
 Requirements may vary by market, provider, business model, payment method, customer segment, and operational process.

@@ -1,8 +1,8 @@
 # Project Overview
 
-Fintech BA Toolkit is a practical open knowledge project built around **PayFlow Subscription App**, a fictional fintech-style SaaS product.
+Fintech BA Toolkit is built around **PayFlow Subscription App**, a fictional fintech-style SaaS product.
 
-PayFlow has a free trial, monthly paid subscriptions, hosted payment checkout, provider webhooks, refunds, an admin dashboard, and product analytics. The repository shows how a Business Analyst can document those pieces without treating them as disconnected templates.
+PayFlow has a free trial, monthly paid subscriptions, hosted payment checkout, provider webhooks, refunds, an admin dashboard, and product analytics. The repository shows how a Business Analyst can document those pieces as one connected product.
 
 ## Why It Exists
 
