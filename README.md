@@ -1,67 +1,102 @@
 # Fintech BA Toolkit
 
-An open, practical toolkit for documenting and analyzing fintech-style products: payment journeys, subscriptions, trials, API integrations, admin operations, and product analytics.
+Open Business Analyst toolkit for fintech-style products: requirements, user stories, API documentation, payment flows, subscription logic, product metrics, SQL analytics, backlog planning, and practical review checklists.
 
-## Why this repository exists
+This repository is an independent open knowledge project for documenting and analyzing products that involve payments, subscriptions, trials, admin dashboards, customer support workflows, and product analytics.
 
-Product teams often understand the feature they want but lack a shared, testable description of its behavior. This project collects reusable examples that turn product intent into requirements, flows, contracts, metrics, queries, and delivery decisions. The materials favor concrete rules and traceability over abstract theory.
+## What This Project Demonstrates
 
-## Who may find it useful
+- Business requirements documentation
+- Functional requirements
+- User stories and acceptance criteria
+- Fintech, payment, and subscription process logic
+- API and webhook documentation
+- Product analytics requirements
+- Backlog and prioritization
+- Structured business analysis thinking
 
-- Business and systems analysts defining product behavior
-- Product analysts connecting business questions to data
-- Product managers shaping scope and acceptance criteria
-- Developers and QA engineers reviewing integrations and edge cases
-- Startup founders and small fintech teams establishing lightweight delivery practices
+## Who This Repository Is Useful For
 
-## Repository structure
+- Business Analysts and Systems Analysts documenting product behavior
+- Product Managers defining scope, user value, and release priorities
+- Product Analysts connecting product questions with metrics and SQL
+- Developers and QA engineers reviewing edge cases and integration rules
+- Startup founders and small fintech teams building lightweight product documentation
 
-| Area | Contents |
+## Key Features
+
+- Practical BRD and FRD templates with fintech and subscription examples
+- User stories with business value, acceptance criteria, edge cases, and QA notes
+- Text-based process flows with Mermaid diagrams for key payment scenarios
+- API documentation examples for provider integrations, webhooks, errors, and contracts
+- Product metrics definitions for subscription products and admin dashboards
+- PostgreSQL-style analytical queries for revenue, churn, conversion, retention, and failed payments
+- MVP backlog, RICE prioritization, release plan, and operational checklists
+- Compact case studies that connect business context, scope, requirements, risks, and metrics
+
+## Repository Structure
+
+| Area | What it contains |
 |---|---|
-| [requirements](requirements/) | BRD/FRD templates, quality attributes, glossary, and discovery questions |
+| [docs](docs/) | Project overview, review guide, and artifact map |
+| [requirements](requirements/) | BRD, FRD, non-functional requirements, glossary, and stakeholder questions |
 | [user-stories](user-stories/) | Story template and worked payment/subscription examples |
-| [process-flows](process-flows/) | Payment, subscription, refund, and recovery flows |
-| [api-docs](api-docs/) | Provider integration, webhooks, errors, and a sample REST contract |
-| [analytics](analytics/) | Metric definitions, dashboard requirements, and PostgreSQL queries |
-| [backlog](backlog/) | MVP scope, RICE prioritization, and a staged release plan |
-| [checklists](checklists/) | Practical reviews for discovery, requirements, APIs, and payments |
-| [cases](cases/) | Three compact end-to-end analysis cases |
+| [process-flows](process-flows/) | Payment, subscription lifecycle, refund, and failed payment flows |
+| [api-docs](api-docs/) | Payment provider integration, webhooks, API errors, and sample contract |
+| [analytics](analytics/) | Product metrics, dashboard requirements, and SQL queries |
+| [backlog](backlog/) | MVP backlog, RICE prioritization, and release plan |
+| [checklists](checklists/) | Discovery, requirements review, API integration, and payment system checklists |
+| [cases](cases/) | End-to-end mini-cases for subscription, payment integration, and admin dashboard scenarios |
 
-## Topics covered
+## Best Files to Review
 
-- Business and functional requirements with clear ownership and traceability
-- Registration, trial, payment, renewal, expiration, refund, and recovery logic
-- Payment states, idempotency, webhook verification, retries, and reconciliation
-- MRR, ARPU, LTV, churn, conversion, retention, payment failure, and refund metrics
-- Admin dashboards, support operations, auditability, and access control
-- MVP scoping, prioritization, release sequencing, and operational readiness
+- [BRD template](requirements/brd_template.md)
+- [FRD template](requirements/frd_template.md)
+- [Payment user stories](user-stories/payment_user_stories.md)
+- [Subscription lifecycle](process-flows/subscription_lifecycle.md)
+- [Webhook requirements](api-docs/webhook_requirements.md)
+- [Product metrics](analytics/product_metrics.md)
+- [Dashboard requirements](analytics/dashboard_requirements.md)
+- [Payment integration case](cases/payment_integration_case.md)
+- [Subscription service case](cases/subscription_service_case.md)
+- [Admin dashboard case](cases/admin_dashboard_case.md)
 
-## Example use case
+## Example Use Cases
 
-Suppose a SaaS team is introducing a 14-day trial followed by a monthly subscription. A lightweight analysis path through this toolkit is:
+Use this toolkit when you need to:
 
-1. Use the [stakeholder questions](requirements/stakeholder_questions.md) to resolve trial eligibility, billing, cancellation, and support policy.
-2. Capture scope and measurable outcomes in the [BRD](requirements/brd_template.md), then specify behavior in the [FRD](requirements/frd_template.md).
-3. Adapt the [subscription stories](user-stories/subscription_user_stories.md) and review the [subscription lifecycle](process-flows/subscription_lifecycle.md).
-4. Define provider and webhook behavior using the [integration guide](api-docs/payment_provider_integration.md) and [webhook requirements](api-docs/webhook_requirements.md).
-5. Agree on metrics in [product metrics](analytics/product_metrics.md), then validate implementation data with the [SQL examples](analytics/sql_queries/).
-6. Run the relevant [review checklists](checklists/) before release.
+- Define requirements for a subscription product with trials, renewals, cancellations, and expiration rules
+- Document a payment provider integration with statuses, webhooks, idempotency, retries, and reconciliation
+- Prepare user stories and acceptance criteria for payment, refund, and subscription management features
+- Specify an admin dashboard for monitoring users, payments, subscriptions, churn, failed payments, and support activity
+- Translate product questions into metrics, dashboard requirements, and SQL queries
+- Review whether a feature is ready for development, QA, analytics, and operational support
 
-The result is a connected set of business rules, testable behaviors, operational controls, and measurable outcomes—not a pile of disconnected documents.
+## How to Navigate
 
-## Working assumptions
+If you are reviewing the repository for the first time, start with:
 
-Examples use a generic digital subscription service and a PostgreSQL-style analytical model. Provider names, amounts, currencies, retry schedules, and thresholds are illustrative; a real team should replace them with decisions validated by legal, finance, security, engineering, and operations stakeholders.
+1. [Project overview](docs/project_overview.md) for the purpose and scope.
+2. [Review guide](docs/review_guide.md) for a fast path through the strongest files.
+3. [Artifact map](docs/artifact_map.md) to understand how the BA documents connect.
+4. [Subscription service case](cases/subscription_service_case.md) for an end-to-end example.
+
+## Working Assumptions
+
+Examples use a generic digital subscription product, a payment provider, and a PostgreSQL-style analytical model. Provider names, amounts, currencies, retry schedules, thresholds, and dashboard layouts are illustrative. A real implementation should validate final decisions with product, engineering, security, finance, legal, support, and operations stakeholders.
 
 ## Roadmap
 
 - Add chargeback and dispute-management examples
 - Add event taxonomy and data-quality checks
-- Add multi-currency revenue and tax considerations
-- Add requirements traceability and decision-log examples
+- Add traceability matrix and decision-log examples
+- Add multi-currency revenue and tax documentation examples
 - Add accessibility and localization review guidance
+- Add more examples for support operations and customer communication rules
 
-Contributions that add a practical example, clarify an assumption, or improve testability are welcome.
+## Contributing
+
+Practical improvements are welcome. See [CONTRIBUTING.md](CONTRIBUTING.md) for writing style, naming conventions, and guidance for adding templates, user stories, process flows, API requirements, and case studies.
 
 ## License
 

@@ -1,6 +1,6 @@
 # Stakeholder Discovery Questions
 
-Use these questions selectively in interviews or workshops. Capture each answer as a decision, assumption, follow-up, or unresolved risk with an owner and date.
+Use these questions selectively in discovery sessions or workshops. Capture each answer as a decision, assumption, follow-up, or unresolved risk with an owner and date.
 
 ## Product problem and outcome
 

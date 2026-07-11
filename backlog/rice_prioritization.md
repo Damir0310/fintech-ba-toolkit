@@ -19,7 +19,7 @@ RICE is a comparison aid, not an automatic roadmap. Score using the same horizon
 | Trial-end reminders | 4,000 | 1.0 | 80% | 1.0 | Reach high; causal lift needs experiment |
 | Admin payment timeline | 250 | 2.0 | 100% | 1.5 | Reach is support users/cases, not all customers |
 | Retry and grace policy | 900 | 2.0 | 80% | 2.5 | Provider decline categories constrain eligible retries |
-| Advanced analytics export | 40 | 0.5 | 50% | 1.5 | Demand based on interviews, limited usage evidence |
+| Advanced analytics export | 40 | 0.5 | 50% | 1.5 | Demand based on stakeholder requests, limited usage evidence |
 | Annual plan | 2,000 | 1.0 | 50% | 4.0 | Pricing/renewal assumptions unresolved |
 
 Calculation example: failed-payment guidance = `1,200 × 2 × 0.8 / 1 = 1,920`.
