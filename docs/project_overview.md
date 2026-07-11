@@ -1,80 +1,68 @@
 # Project Overview
 
-Fintech BA Toolkit is a practical open knowledge base for documenting fintech-style products, especially products with payment processing, subscriptions, trials, admin operations, and product analytics.
+Fintech BA Toolkit is a practical open knowledge project built around **PayFlow Subscription App**, a fictional fintech-style SaaS product.
 
-The repository is designed as a lightweight reference for turning product ideas into clear requirements, testable behavior, integration rules, analytics definitions, and delivery decisions.
+PayFlow has a free trial, monthly paid subscriptions, hosted payment checkout, provider webhooks, refunds, an admin dashboard, and product analytics. The repository shows how a Business Analyst can document those pieces without treating them as disconnected templates.
 
 ## Why It Exists
 
-Fintech and subscription products often fail in the details: unclear payment statuses, missing webhook rules, ambiguous cancellation behavior, weak acceptance criteria, or metrics that do not match product logic. This toolkit collects practical artifacts that help teams describe those details before development, QA, launch, and reporting.
+Subscription and payment products often break in small details: a webhook arrives late, a duplicate event extends access twice, a refund is counted as revenue, or an admin action changes access without an audit trail. This toolkit turns those details into reviewable artifacts.
 
 ## Product Problems Covered
 
-- User registration and trial activation
-- Open questions for unclear product, business, analytics, and technical decisions
-- Subscription start, renewal, cancellation, expiration, and reactivation
-- Payment authorization, confirmation, failure, retry, and refund flows
-- Business rules for activation, duplicate events, refund handling, grace periods, and admin permissions
-- Webhook handling, idempotency, status mapping, and reconciliation
-- Acceptance criteria for payment, subscription, refund, and admin dashboard validation
-- Admin visibility into users, payments, subscriptions, and support cases
-- Product analytics for revenue, churn, conversion, retention, failed payments, and refunds
+- Trial eligibility and expiration.
+- Paid subscription activation after verified payment.
+- Renewal failure, grace period, cancellation, and expired access.
+- Payment status mapping, duplicate events, provider timeouts, and reconciliation.
+- Refund handling and revenue impact.
+- Admin visibility into users, payments, subscriptions, failed payments, and refunds.
+- Product analytics for MRR, churn, conversion, retention, failed payments, and refunds.
 
 ## BA Artifacts Included
 
-- Business Requirements Document and Functional Requirements Document templates
-- Non-functional requirements, glossary, and stakeholder discovery questions
-- Open questions for payment integration, subscription logic, admin dashboards, and analytics
-- Business rules for payments, subscriptions, refunds, and admin access
-- User stories, acceptance criteria, and edge-case examples
-- Dedicated Given / When / Then acceptance criteria examples
-- Process flows for payments, subscriptions, refunds, and failed payments
-- API and webhook documentation examples
-- Product metrics, dashboard requirements, and SQL examples
-- Backlog, RICE prioritization, release plan, and review checklists
-- Mini-cases that connect business goals, scope, requirements, metrics, and risks
+- BRD and FRD templates.
+- Open questions for unresolved decisions.
+- Business rules for payments, subscriptions, refunds, and admin access.
+- User stories and Given / When / Then acceptance criteria.
+- Process flows for payment, subscription, refund, and failed payment scenarios.
+- API and webhook documentation examples.
+- Product metrics, dashboard requirements, and SQL examples.
+- MVP scope, backlog, prioritization, release plan, and review checklists.
+- Mini-cases for subscription service, payment integration, and admin dashboard work.
+- Known limitations for simplified provider, compliance, accounting, and tax logic.
 
 ## How the Toolkit Can Be Used
 
-Use it as a reference when defining a new feature, reviewing an integration, preparing QA-ready acceptance criteria, creating product analytics requirements, or aligning business, product, engineering, analytics, and operations stakeholders.
+A practical path through the repository:
 
-A typical path is:
-
-1. Start with stakeholder questions to clarify business rules.
-2. Use [open questions](../open-questions/) to resolve unclear product, business, analytics, and technical decisions.
+1. Read the [MVP scope](mvp_scope.md) to understand what PayFlow includes and excludes.
+2. Use [open questions](../open-questions/) to surface unclear product and technical decisions.
 3. Capture goals and scope in the BRD.
-4. Define product decisions in [business rules](../business-rules/).
+4. Define stable product decisions in [business rules](../business-rules/).
 5. Specify behavior in the FRD and user stories.
 6. Convert behavior into [acceptance criteria](../acceptance-criteria/) for development and QA.
-7. Model payment or subscription logic in process flows.
-8. Define API, webhook, and error-handling requirements.
-9. Connect behavior to metrics, dashboards, and SQL validation.
-10. Prioritize the backlog and prepare a release plan.
+7. Model key flows in [process flows](../process-flows/).
+8. Define integration behavior in [API docs](../api-docs/).
+9. Connect behavior to [analytics](../analytics/) and SQL validation.
+10. Check [known limitations](known_limitations.md) before treating examples as reusable in a real project.
 
 ## Skills Demonstrated
 
-- Structuring product requirements into clear, reviewable artifacts
-- Identifying open decisions before implementation
-- Translating business rules into acceptance criteria and edge cases
-- Writing Given / When / Then scenarios for QA-ready validation
-- Separating stable business decisions from screen-level or implementation details
-- Describing payment, subscription, refund, and retry logic
-- Thinking through API integrations, webhook reliability, and operational controls
-- Connecting product behavior to metrics, dashboards, and analytical queries
-- Organizing backlog scope and prioritization in a practical way
+- Clarifying unclear decisions before implementation.
+- Separating assumptions, business rules, functional behavior, and validation criteria.
+- Documenting payment and subscription state changes.
+- Handling duplicate and delayed provider events.
+- Connecting refunds and access rules to revenue metrics.
+- Defining admin permissions, support visibility, and audit requirements.
+- Keeping MVP scope honest through explicit trade-offs and exclusions.
 
-## How Business, Product, Analytics, and Engineering Connect
+## How the Artifacts Connect
 
-The toolkit treats documentation as a connected system:
-
-- Business goals explain why a feature matters.
-- Open questions expose unclear decisions before they create delivery or reporting gaps.
-- Product requirements define what users and internal teams need.
-- Business rules define the decisions that must stay consistent across screens, APIs, webhooks, jobs, and reports.
-- Functional requirements describe how the product should behave.
-- Acceptance criteria define how the team validates that behavior.
-- API and process documentation clarify how systems exchange data and handle state changes.
-- Analytics requirements show how success, failure, and product health will be measured.
-- Backlog and release artifacts turn the analysis into delivery decisions.
-
-This connection makes the repository useful not only as a set of templates, but as an example of structured business analysis thinking for fintech-style products.
+- Open questions expose what still needs a decision.
+- Business rules define decisions that must stay consistent across UI, API, jobs, webhooks, and reports.
+- Functional requirements describe expected behavior.
+- Acceptance criteria make behavior testable.
+- Process flows show sequence and state transitions.
+- API and webhook docs define system integration boundaries.
+- Analytics docs explain how product behavior becomes metrics.
+- Scope and limitations keep the examples realistic.

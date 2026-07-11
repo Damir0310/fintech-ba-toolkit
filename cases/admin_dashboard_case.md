@@ -1,8 +1,8 @@
-# Case: Subscription Operations Dashboard
+# Case: PayFlow Subscription Operations Dashboard
 
 ## Business context
 
-Product and support teams rely on ad hoc database questions to understand users, payments, subscriptions, and churn. Investigation is slow, metric definitions differ, and direct data access creates operational risk.
+PayFlow product and support teams need a small internal dashboard for users, payments, subscriptions, failed payments, refunds, and churn. Without it, customer investigation depends on ad hoc data requests, metric definitions drift, and direct data access creates operational risk.
 
 ## Business goals
 
@@ -33,6 +33,13 @@ General-purpose BI replacement, accounting ledger, raw payment instrument data, 
 - Role permissions separate aggregate view, personal data, export, refund, approval, and administration.
 - Privileged views/actions record actor, target, reason/action, timestamp, and correlation ID.
 - Stale/partial data is visibly labeled; alerts link to an owner and runbook.
+
+## Decision notes
+
+- The MVP dashboard is operational first: it helps support and product teams understand customer state, payment outcomes, and failed renewals. It is not an accounting ledger or full BI replacement.
+- Manual subscription extensions are allowed only for authorized roles, require a reason, and write an audit log entry. This keeps support flexible without making hidden entitlement changes normal.
+- Payment data is masked by default. Provider references are visible only where they help support or reconciliation.
+- Dashboard metrics show freshness and definitions because delayed webhooks and refund corrections can change recent numbers.
 
 ## Key metrics
 

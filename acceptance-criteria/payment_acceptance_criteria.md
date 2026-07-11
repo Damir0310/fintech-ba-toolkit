@@ -1,6 +1,6 @@
 # Payment Acceptance Criteria
 
-These examples define validation conditions for payment behavior in a generic fintech or subscription product.
+These examples define validation conditions for PayFlow payment behavior.
 
 ## Successful Payment
 

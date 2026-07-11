@@ -1,5 +1,7 @@
 # Webhook Requirements
 
+These requirements use **PayFlow Subscription App** and the fictional `DemoPay` provider as the working context. The goal is to keep payment, subscription, refund, support, and analytics state aligned when provider events arrive asynchronously.
+
 ## Endpoint
 
 ```http
@@ -24,6 +26,14 @@ Use a dedicated unauthenticated-by-user endpoint protected by provider signature
 | `refund.failed` | Preserve failure reason category and operational next action |
 
 Unknown events should be recorded with an unsupported outcome and acknowledged if authentic, so provider retries do not create noise. Monitor their volume and add explicit support before using them.
+
+## Decision notes
+
+- PayFlow activates paid access only after a verified successful provider event or trusted reconciliation result.
+- Duplicate webhooks return a safe success response but do not repeat activation, refund application, notifications, or analytics events.
+- Delayed webhooks must leave enough evidence for support: provider reference, received timestamp, processing outcome, and linked user/subscription.
+- Refund webhooks update net revenue inputs; fully refunded payments stay in history but are excluded from net revenue metrics.
+- Manual replay or correction requires an audit trail with actor, reason, timestamp, and correlation ID.
 
 ## Validation order
 

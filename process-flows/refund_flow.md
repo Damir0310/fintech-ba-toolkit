@@ -1,8 +1,10 @@
 # Refund Flow
 
+This flow describes how PayFlow handles full and partial refunds while keeping payment history, subscription access, support visibility, and revenue metrics consistent.
+
 ## Actors
 
-Customer, support agent, refund approver (if required), product backend, payment provider, finance/reconciliation.
+Customer, support agent, refund approver if required, PayFlow backend, DemoPay provider, finance/reconciliation.
 
 ## Preconditions
 
@@ -33,7 +35,7 @@ flowchart TD
     E -- Rejected --> C
     E -- Approved --> F[Create pending refund]
     D -- No --> F
-    F --> G[Send idempotent provider request]
+    F --> G[Send idempotent DemoPay refund request]
     G --> H{Provider outcome}
     H -- Pending --> I[Wait or reconcile]
     I --> H
@@ -42,6 +44,12 @@ flowchart TD
     K --> L[Apply explicit entitlement rule]
     L --> M[Notify and reconcile]
 ```
+
+## Decision notes
+
+- PayFlow never deletes the original payment record after a refund.
+- Fully refunded payments are excluded from net revenue metrics, while partial refunds reduce net revenue by the refunded amount.
+- Refund success from DemoPay is treated as provider truth; internal failures are repaired through reconciliation, not by hiding the mismatch.
 
 ## Status model
 

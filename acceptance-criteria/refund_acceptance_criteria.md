@@ -1,6 +1,6 @@
 # Refund Acceptance Criteria
 
-These examples define validation conditions for refund handling in a generic payment or subscription product.
+These examples define validation conditions for PayFlow refund handling.
 
 ## Full Refund
 

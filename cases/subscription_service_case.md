@@ -1,8 +1,8 @@
-# Case: Digital Subscription Service
+# Case: PayFlow Subscription Service
 
 ## Business context
 
-A digital service offers a 14-day trial and monthly paid access. Trial and payment behavior evolved separately, leaving unclear expiration, conversion, and customer communication rules.
+PayFlow Subscription App offers a 14-day free trial and monthly paid access. Trial, payment, and dashboard requirements are documented together so activation, expiration, conversion, and support behavior follow the same product rules.
 
 ## Business goals
 
@@ -33,6 +33,13 @@ Annual plans, upgrades/downgrades, proration, family accounts, complex promotion
 - Renewal failure follows an approved retry/grace policy, then expires access once.
 - Support can view a masked, audited lifecycle timeline.
 - Events support canonical conversion, MRR, retention, churn, and failure metrics.
+
+## Decision notes
+
+- PayFlow uses one active trial per user and product. This keeps the MVP simple and makes trial-to-paid conversion easier to interpret.
+- Paid access starts from verified provider success. If the webhook is delayed, the user may see a pending state while support can inspect the payment reference and event history.
+- Cancellation stops renewal but preserves access through the paid-through timestamp. Immediate termination is kept out of MVP scope because it affects refunds, support policy, and customer communication.
+- Refunded payments are excluded from net revenue metrics; access impact is handled by a separate refund/access rule rather than hidden inside analytics.
 
 ## Key metrics
 

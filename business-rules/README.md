@@ -1,6 +1,6 @@
 # Business Rules
 
-Business rules define the decisions, constraints, and conditions that control how a product behaves. In fintech-style products, business rules are especially important because payment access, subscription state, refunds, revenue reporting, admin permissions, and audit trails must stay consistent across product, engineering, analytics, support, and operations.
+Business rules define the decisions, constraints, and conditions that control how a product behaves. In PayFlow Subscription App, they keep payment access, subscription state, refunds, revenue reporting, admin permissions, and audit trails consistent across product, engineering, analytics, support, and operations.
 
 Good business rules help teams answer questions such as:
 

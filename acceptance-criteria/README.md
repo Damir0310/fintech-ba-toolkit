@@ -2,7 +2,7 @@
 
 Acceptance criteria translate requirements into clear validation conditions for development and QA. They define what must be true for a feature, user story, business rule, API behavior, or process flow to be considered complete.
 
-In fintech-style products, acceptance criteria are especially useful because payment, subscription, refund, and admin dashboard behavior often depends on exact statuses, timing, permissions, and edge cases.
+For PayFlow Subscription App, acceptance criteria are especially useful because payment, subscription, refund, and admin dashboard behavior depends on exact statuses, timing, permissions, and edge cases.
 
 ## Format Used
 

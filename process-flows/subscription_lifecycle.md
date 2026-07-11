@@ -1,5 +1,7 @@
 # Subscription Lifecycle
 
+This flow describes the PayFlow subscription lifecycle for a single monthly plan with a 14-day trial and provider-confirmed paid activation.
+
 ## State definitions
 
 | State | Meaning | Grants access? |
@@ -24,10 +26,10 @@
 ```mermaid
 stateDiagram-v2
     [*] --> trialing: Eligible trial starts
-    trialing --> active: Payment succeeds
+    trialing --> active: Verified payment succeeds
     trialing --> expired: Trial ends unpaid
     active --> past_due: Renewal fails
-    past_due --> active: Payment recovered
+    past_due --> active: Verified payment recovered
     past_due --> expired: Recovery exhausted
     active --> canceled: Cancel at period end
     canceled --> active: Cancellation revoked before period end
@@ -35,6 +37,12 @@ stateDiagram-v2
     active --> expired: Immediate termination by approved policy
     expired --> [*]
 ```
+
+## Decision notes
+
+- PayFlow treats `past_due` as a recoverable state, not the same as churn.
+- Cancellation stops future renewal but usually preserves access until the paid-through date.
+- Expiration removes paid access only when no renewal, grace period, or manual extension applies.
 
 ## Transition rules
 

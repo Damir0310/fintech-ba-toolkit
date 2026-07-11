@@ -2,7 +2,7 @@
 
 ## Purpose
 
-Describe a customer-initiated subscription payment while keeping the product backend authoritative for access and the payment provider authoritative for payment outcome.
+Describe a PayFlow customer-initiated subscription payment while keeping the PayFlow backend authoritative for access and the DemoPay provider authoritative for payment outcome.
 
 ## Preconditions
 
@@ -28,10 +28,10 @@ Describe a customer-initiated subscription payment while keeping the product bac
 ```mermaid
 sequenceDiagram
     actor C as Customer
-    participant A as Product API
-    participant P as Payment Provider
-    participant W as Webhook Worker
-    participant N as Notifications
+    participant A as PayFlow API
+    participant P as DemoPay Provider
+    participant W as PayFlow Webhook Worker
+    participant N as Notification Queue
     C->>A: Confirm plan (idempotency key)
     A->>A: Validate and create pending payment
     A->>P: Create payment
@@ -45,6 +45,12 @@ sequenceDiagram
     C->>A: Read current status
     A-->>C: Pending, action required, success, or failure
 ```
+
+## Decision notes
+
+- PayFlow does not activate access from the checkout redirect. The redirect only tells the user that checkout finished.
+- A verified `payment.succeeded` webhook activates or extends access once.
+- If DemoPay sends the same event twice, PayFlow acknowledges it without repeating subscription, revenue, or notification changes.
 
 ## Outcome mapping
 

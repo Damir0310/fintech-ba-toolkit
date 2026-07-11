@@ -1,6 +1,6 @@
 # Subscription Business Rules
 
-These rules define how trials, paid subscriptions, renewals, expiration, grace periods, and cancellation behavior should work in a generic digital subscription product.
+These rules define how trials, paid subscriptions, renewals, expiration, grace periods, and cancellation behavior work in **PayFlow Subscription App**.
 
 ## SUB-BR-001: One Active Trial per User and Product
 
@@ -12,7 +12,7 @@ These rules define how trials, paid subscriptions, renewals, expiration, grace p
 
 **Business reason:** Trial limits protect pricing logic, reduce abuse, and keep conversion metrics reliable.
 
-**Example:** A user starts a 14-day trial for Product A. After the trial ends, the same user cannot start another trial for Product A with the same account.
+**Example:** A PayFlow user starts a 14-day trial for the Core plan. After the trial ends, the same user cannot start another Core trial with the same account.
 
 **Edge cases:**
 
@@ -27,6 +27,11 @@ These rules define how trials, paid subscriptions, renewals, expiration, grace p
 - Consider whether account-level, email-level, or payment-method-level checks are needed.
 - Test trial attempts after expiration, cancellation, and account reactivation.
 - Keep manual exceptions auditable.
+
+**Decision notes:**
+
+- PayFlow keeps trial eligibility simple in the MVP: one trial per user and product.
+- More advanced abuse prevention is listed as a future improvement, not hidden inside this rule.
 
 ## SUB-BR-002: Paid Subscription Starts After Confirmed Payment
 
@@ -54,6 +59,11 @@ These rules define how trials, paid subscriptions, renewals, expiration, grace p
 - Test delayed webhooks and multiple payment attempts.
 - Ensure the user interface explains pending payment clearly.
 
+**Decision notes:**
+
+- PayFlow accepts a temporary pending state after checkout because verified provider confirmation is safer than trusting a redirect.
+- Delayed successful webhooks must be visible in admin tools so support can explain the state to a customer.
+
 ## SUB-BR-003: Expired Subscription Removes Paid Access
 
 **Rule ID:** SUB-BR-003
@@ -79,6 +89,11 @@ These rules define how trials, paid subscriptions, renewals, expiration, grace p
 - Test access removal in the application, API, and background jobs.
 - Avoid deleting historical subscription records.
 - Log expiration actions for support review.
+
+**Decision notes:**
+
+- PayFlow keeps expired subscription records for analytics and support history.
+- Access removal must be idempotent because scheduled jobs may retry.
 
 ## SUB-BR-004: Grace Period for Failed Renewal
 
@@ -106,6 +121,11 @@ These rules define how trials, paid subscriptions, renewals, expiration, grace p
 - Test access during and after the grace period.
 - Ensure metrics can distinguish voluntary churn from failed-payment churn.
 
+**Decision notes:**
+
+- The MVP uses a grace period to avoid accidental churn from temporary payment problems.
+- The dashboard should show `past_due` subscriptions separately from active and expired subscriptions.
+
 ## SUB-BR-005: Cancellation Behavior
 
 **Rule ID:** SUB-BR-005
@@ -131,3 +151,8 @@ These rules define how trials, paid subscriptions, renewals, expiration, grace p
 - Confirm whether trial cancellation ends access immediately.
 - Test cancellation near billing cut-off time.
 - Display the final access date in user and admin views.
+
+**Decision notes:**
+
+- PayFlow cancellation is period-end by default.
+- Immediate cancellation with refund is treated as a separate support/refund decision, not a standard self-service MVP flow.

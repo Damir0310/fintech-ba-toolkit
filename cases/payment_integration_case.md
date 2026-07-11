@@ -1,8 +1,8 @@
-# Case: External Payment Provider Integration
+# Case: PayFlow External Payment Provider Integration
 
 ## Business context
 
-A fintech product team is adding an external provider for subscription payments. The provider processes payment methods and sends asynchronous status events; the product must keep subscription access and operational records consistent.
+PayFlow Subscription App is adding a fictional external provider, `DemoPay`, for monthly subscription payments. DemoPay handles hosted checkout and sends asynchronous status events; PayFlow must keep subscription access, customer communication, and operational records consistent.
 
 ## Business goals
 
@@ -33,6 +33,13 @@ Direct storage of payment instrument data, provider selection/procurement, merch
 - Payment and subscription outcome update atomically; notification retries independently.
 - Refund total cannot exceed captured refundable balance and all decisions/actions are audited.
 - Daily reconciliation compares provider/internal reference, status, amount, currency, and refunds.
+
+## Decision notes
+
+- PayFlow activates paid access only after a verified successful webhook, not after a checkout redirect. This may create a short pending state, but it avoids granting access from an untrusted client-side signal.
+- Duplicate webhook events are treated as normal provider behavior. They are acknowledged safely and must not duplicate subscription activation, revenue, refunds, or notifications.
+- Delayed webhooks are visible to support through payment status, provider reference, and event timestamps so a pending customer record can be investigated without direct database access.
+- Manual payment status changes are avoided in the MVP. Corrections should come from provider reconciliation or a controlled operational workflow.
 
 ## Key metrics
 

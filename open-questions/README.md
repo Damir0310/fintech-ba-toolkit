@@ -2,7 +2,7 @@
 
 Open questions help Business Analysts clarify unclear product, business, and technical decisions before implementation. They are useful when a feature sounds clear at a high level but still has unresolved rules, edge cases, ownership, data needs, or operational consequences.
 
-In fintech-style products, open questions are especially important because small ambiguities can affect payment access, subscription state, refund handling, admin permissions, analytics, customer communication, and reconciliation.
+For PayFlow Subscription App, open questions are especially important because small ambiguities can affect payment access, subscription state, refund handling, admin permissions, analytics, customer communication, and reconciliation.
 
 ## How to Use This Section
 

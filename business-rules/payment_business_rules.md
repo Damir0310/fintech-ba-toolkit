@@ -1,6 +1,6 @@
 # Payment Business Rules
 
-These rules define how payment events affect access, status, reporting, and operational trust in a generic fintech or subscription product.
+These rules define how payment events affect access, status, reporting, and operational trust in **PayFlow Subscription App**. PayFlow uses a fictional provider, `DemoPay`, to illustrate hosted checkout, verified webhooks, refunds, and reconciliation.
 
 ## PAY-BR-001: Successful Payment Activates Access Only Once
 
@@ -28,6 +28,11 @@ These rules define how payment events affect access, status, reporting, and oper
 - Test duplicate webhook delivery and repeated API callbacks.
 - Verify that access duration, subscription status, and audit logs are not duplicated.
 
+**Decision notes:**
+
+- PayFlow prefers a short pending state over early activation from a checkout redirect.
+- Access activation belongs to the verified webhook/reconciliation path, not the browser return page.
+
 ## PAY-BR-002: Duplicate Webhook Must Not Duplicate Activation
 
 **Rule ID:** PAY-BR-002
@@ -53,6 +58,11 @@ These rules define how payment events affect access, status, reporting, and oper
 - Log duplicate events separately from failed events.
 - Return a success response for safe duplicate deliveries.
 - Test concurrent duplicate deliveries to avoid race conditions.
+
+**Decision notes:**
+
+- Duplicate DemoPay events are expected operational noise, not an incident by themselves.
+- The important control is that subscription dates, revenue, refunds, and notifications do not repeat.
 
 ## PAY-BR-003: Failed Payment Must Not Activate Paid Access
 
@@ -80,6 +90,11 @@ These rules define how payment events affect access, status, reporting, and oper
 - Test that failed payments do not create active subscription records.
 - Verify that notifications explain next steps without implying paid access.
 
+**Decision notes:**
+
+- A failed first payment leaves PayFlow without paid access.
+- A failed renewal can enter `past_due` only if the subscription already had a valid paid period and the grace policy applies.
+
 ## PAY-BR-004: Refunded Payment Must Be Excluded from Revenue Metrics
 
 **Rule ID:** PAY-BR-004
@@ -106,6 +121,11 @@ These rules define how payment events affect access, status, reporting, and oper
 - Test revenue queries with full and partial refunds.
 - Confirm whether historical reports should be restated or adjusted in the refund period.
 
+**Decision notes:**
+
+- PayFlow reports both gross and net revenue in examples because refund timing can otherwise make product metrics misleading.
+- Fully refunded payments remain in payment history but do not count toward net revenue.
+
 ## PAY-BR-005: Payment Status Must Be Updated Only from Trusted Provider Events
 
 **Rule ID:** PAY-BR-005
@@ -131,3 +151,8 @@ These rules define how payment events affect access, status, reporting, and oper
 - Treat client-side redirects as user experience signals, not payment truth.
 - Record status change source, timestamp, actor, and reason.
 - Test invalid signatures, stale events, and conflicting status transitions.
+
+**Decision notes:**
+
+- Support users may view provider references and reconciliation status, but they should not directly mark a payment as successful in the MVP.
+- Manual correction, if later added, needs permissions, reason capture, and an audit trail.
